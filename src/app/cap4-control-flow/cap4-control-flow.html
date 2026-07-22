@@ -1,0 +1,97 @@
+<!-- Capítulo 4 — Control Flow moderno -->
+<section class="pagina">
+
+  <header class="cap-header" style="--color: #008080">
+    <span class="cap-num">Cap. 4</span>
+    <h1>Control Flow moderno</h1>
+    <p>&#64;if, &#64;for, &#64;switch y &#64;defer: la sintaxis nativa que reemplazó a las directivas con asterisco.</p>
+  </header>
+
+  <!-- ── PROYECTO 4: MISIÓN DIARIA ────────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">Proyecto 4 — «misión-diaria»</h2>
+    <p class="card-desc">Lista de tareas con filtros (&#64;switch), estados (&#64;if/&#64;else), lista (&#64;for) y estadísticas diferidas (&#64;defer).</p>
+
+    <div class="tablero">
+
+      <!-- Campo para agregar tarea -->
+      <div class="alta">
+        <!-- #nueva = referencia de template: leemos .value directamente -->
+        <input #nueva placeholder="Nueva misión..." (keyup.enter)="agregar(nueva.value); nueva.value = ''" />
+        <button (click)="agregar(nueva.value); nueva.value = ''">Agregar</button>
+      </div>
+
+      <!-- Filtros con (click) que actualiza la signal "filtro" -->
+      <nav class="filtros">
+        <button (click)="filtro.set('todas')"       [class.activo]="filtro() === 'todas'"      >Todas</button>
+        <button (click)="filtro.set('pendientes')"  [class.activo]="filtro() === 'pendientes'" >Pendientes</button>
+        <button (click)="filtro.set('completadas')" [class.activo]="filtro() === 'completadas'">Hechas</button>
+      </nav>
+
+      <!-- @if / @else if / @else: mensaje de ánimo según pendientes -->
+      @if (pendientes() === 0) {
+        <p class="animo">🏆 ¡Todo listo! Eres imparable.</p>
+      } @else if (pendientes() <= 2) {
+        <p class="animo">🚀 Casi: quedan {{ pendientes() }}.</p>
+      } @else {
+        <p class="animo">✏️ {{ pendientes() }} misiones por delante.</p>
+      }
+
+      <!-- @for con track: itera las tareas visibles -->
+      <!-- track tarea.id = le da a Angular la "cédula" de cada elemento -->
+      <ul class="lista">
+        @for (t of visibles(); track t.id) {
+          <li [class.hecha]="t.completada">
+            <!-- Event binding en checkbox -->
+            <input type="checkbox" [checked]="t.completada" (change)="alternar(t.id)" />
+
+            <span class="titulo">{{ t.titulo }}</span>
+
+            <!-- @switch: elige la etiqueta de prioridad según el valor -->
+            @switch (t.prioridad) {
+              @case ('alta')  { <span class="pri alta">🔥 alta</span>  }
+              @case ('media') { <span class="pri media">⚡ media</span> }
+              @default        { <span class="pri baja">🌿 baja</span>  }
+            }
+
+            <button class="borrar" (click)="eliminar(t.id)">✕</button>
+          </li>
+        }
+        <!-- @empty: se muestra cuando la lista iterada está vacía -->
+        @empty {
+          <li class="vacio">Nada por aquí con este filtro 🌙</li>
+        }
+      </ul>
+
+      <!-- @defer (on interaction): el componente de estadísticas
+           NO se descarga hasta que el usuario haga clic en el botón.
+           Esto crea un "lazy chunk" separado en ng build. -->
+      @defer (on interaction) {
+        <app-estadisticas
+          [total]="tareas().length"
+          [hechas]="tareas().length - pendientes()"
+        />
+      } @placeholder {
+        <!-- Lo que se muestra ANTES de que el usuario interactúe -->
+        <button class="ver-stats">📊 Ver estadísticas</button>
+      } @loading (minimum 400ms) {
+        <p class="animo">Calculando…</p>
+      }
+
+    </div>
+  </div>
+
+  <!-- Tabla de disparadores de @defer -->
+  <div class="card">
+    <h2 class="card-titulo">Disparadores de &#64;defer</h2>
+    <p class="card-desc">¿Cuándo se descarga el bloque diferido?</p>
+    <div class="tabla-defer">
+      <div class="td-fila td-cab"><span>Disparador</span><span>Se carga cuando…</span><span>Caso típico</span></div>
+      <div class="td-fila"><code>on idle</code><span>El navegador queda libre (default)</span><span>Contenido secundario</span></div>
+      <div class="td-fila"><code>on viewport</code><span>El placeholder entra en pantalla</span><span>Secciones al final de página</span></div>
+      <div class="td-fila"><code>on interaction</code><span>El usuario hace clic o tecla sobre el placeholder</span><span>Widgets opcionales</span></div>
+      <div class="td-fila"><code>on timer(3s)</code><span>Pasa el tiempo indicado</span><span>Banners retardados</span></div>
+    </div>
+  </div>
+
+</section>

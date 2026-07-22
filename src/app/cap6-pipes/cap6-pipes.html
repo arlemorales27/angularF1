@@ -1,0 +1,115 @@
+<!-- Capítulo 6 — Pipes: transformar datos en la vista -->
+<section class="pagina">
+
+  <header class="cap-header" style="--color: #b5007f">
+    <span class="cap-num">Cap. 6</span>
+    <h1>Pipes: transformar datos en la vista</h1>
+    <p>El dato viaja limpio en la clase; la vista lo decora con pipes. Sin ensuciar la lógica.</p>
+  </header>
+
+  <!-- ── PIPES INTEGRADOS ────────────────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">6.1 — Los pipes integrados imprescindibles</h2>
+    <p class="card-desc">Usa el símbolo <code>|</code> en el template. Los parámetros van separados por <code>:</code>.</p>
+
+    <table class="tabla-pipes">
+      <thead>
+        <tr><th>Expresión en template</th><th>Resultado</th></tr>
+      </thead>
+      <tbody>
+        <!-- DatePipe: formatea una fecha -->
+        <tr>
+          <td><code>hoy() | date</code></td>
+          <td>{{ hoy() | date }}</td>
+        </tr>
+        <tr>
+          <td><code>hoy() | date : 'fullDate'</code></td>
+          <td>{{ hoy() | date : 'fullDate' }}</td>
+        </tr>
+        <tr>
+          <td><code>hoy() | date : 'dd/MM/yyyy'</code></td>
+          <td>{{ hoy() | date : 'dd/MM/yyyy' }}</td>
+        </tr>
+        <!-- CurrencyPipe: formato monetario -->
+        <tr>
+          <td><code>precio() | currency : 'COP'</code></td>
+          <td>{{ precio() | currency : 'COP' }}</td>
+        </tr>
+        <tr>
+          <td><code>precio() | currency : 'EUR'</code></td>
+          <td>{{ precio() | currency : 'EUR' }}</td>
+        </tr>
+        <!-- UpperCasePipe y TitleCasePipe -->
+        <tr>
+          <td><code>titulo() | uppercase</code></td>
+          <td>{{ titulo() | uppercase }}</td>
+        </tr>
+        <tr>
+          <td><code>titulo() | titlecase</code></td>
+          <td>{{ titulo() | titlecase }}</td>
+        </tr>
+        <!-- DecimalPipe: control de decimales -->
+        <tr>
+          <td><code>pi() | number : '1.2-2'</code></td>
+          <td>{{ pi() | number : '1.2-2' }}</td>
+        </tr>
+        <!-- PercentPipe: fracción a porcentaje -->
+        <tr>
+          <td><code>avance() | percent : '1.0-1'</code></td>
+          <td>{{ avance() | percent : '1.0-1' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── PROYECTO 6: VITRINA VIVA ──────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">Proyecto 6 — «vitrina-viva»</h2>
+    <p class="card-desc">
+      Catálogo con pipes personalizados: <code>resumen</code> recorta descripciones,
+      <code>descuento</code> calcula el precio final. Encadenados con <code>currency</code>.
+    </p>
+
+    <div class="vitrina">
+      <!-- @for itera los productos -->
+      @for (p of productos(); track p.id) {
+        <article class="producto">
+
+          <!-- titlecase convierte el nombre a "Estilo Título" -->
+          <h3>{{ p.nombre | titlecase }}</h3>
+
+          <!-- Pipe personalizado resumen con parámetro 80 chars -->
+          <p class="desc">{{ p.descripcion | resumen : 80 }}</p>
+
+          <!-- Encadenamiento de pipes:
+               1. descuento calcula el precio con la rebaja
+               2. currency formatea el número como moneda COP -->
+          <div class="precios">
+            @if (p.rebaja > 0) {
+              <!-- Precio original tachado -->
+              <span class="precio-original">{{ p.precio | currency : 'COP' : 'symbol' : '1.0-0' }}</span>
+              <!-- Rebaja en porcentaje -->
+              <span class="rebaja">-{{ p.rebaja }}%</span>
+            }
+            <!-- Precio final = descuento + currency encadenados -->
+            <span class="precio-final">{{ p.precio | descuento : p.rebaja | currency : 'COP' : 'symbol' : '1.0-0' }}</span>
+          </div>
+
+          <!-- DatePipe para la fecha de llegada -->
+          <p class="llegada">Llega: {{ p.llegada | date : 'dd MMM yyyy' }}</p>
+        </article>
+      }
+    </div>
+  </div>
+
+  <!-- Concepto clave: pipes puros -->
+  <div class="card">
+    <h2 class="card-titulo">Pipes puros: el caché gratuito</h2>
+    <p>Por defecto, todo pipe es <strong>puro</strong>: Angular memoriza el resultado y solo vuelve
+    a ejecutar <code>transform()</code> si la <strong>entrada cambia</strong>. Por eso los pipes
+    son tan eficientes — y por eso debes escribirlos como funciones puras (misma entrada → misma salida).
+    Si un pipe necesita recalcularse con cada ciclo (caso raro), se marca <code>pure: false</code>
+    — pagando el costo en rendimiento.</p>
+  </div>
+
+</section>

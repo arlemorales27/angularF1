@@ -1,0 +1,83 @@
+<!-- Capítulo 2 — Componentes standalone -->
+<section class="pagina">
+
+  <header class="cap-header" style="--color: #3178c6">
+    <span class="cap-num">Cap. 2</span>
+    <h1>Componentes standalone</h1>
+    <p>La pieza de LEGO fundamental: estructura + apariencia + comportamiento bajo un nombre reutilizable.</p>
+  </header>
+
+  <!-- ── PROYECTO 2: GALERÍA DEL EQUIPO ─────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">Proyecto 2 — «tarjetas-perfil»</h2>
+    <p class="card-desc">Galería padre-hijo: <code>App → TarjetaPerfil → Avatar</code>. Tres niveles de composición.</p>
+
+    <!-- @for itera la lista del equipo con track para rendimiento óptimo -->
+    <div class="galeria">
+      @for (persona of equipo(); track persona.nombre) {
+        <!-- Pasamos datos al hijo con property binding [nombre]="..." -->
+        <app-tarjeta-perfil
+          [nombre]="persona.nombre"
+          [rol]="persona.rol"
+          [emoji]="persona.emoji"
+          [color]="persona.color"
+        />
+      }
+    </div>
+  </div>
+
+  <!-- ── ENCAPSULACIÓN DE ESTILOS ───────────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">2.3 — Estilos encapsulados: tu CSS no se escapa</h2>
+    <p class="card-desc">Los tres modos de <code>ViewEncapsulation</code>.</p>
+
+    <!-- Botones de selección — (click) es event binding -->
+    <!-- Usamos botones separados para mantener el tipado estricto -->
+    <div class="modos-btns">
+      <button class="modo-btn" [class.activo]="modoEncapsulacion() === 'Emulated'" (click)="seleccionarModo('Emulated')">Emulated</button>
+      <button class="modo-btn" [class.activo]="modoEncapsulacion() === 'ShadowDom'" (click)="seleccionarModo('ShadowDom')">ShadowDom</button>
+      <button class="modo-btn" [class.activo]="modoEncapsulacion() === 'None'" (click)="seleccionarModo('None')">None</button>
+    </div>
+
+    <!-- @switch muestra la descripción del modo activo -->
+    <div class="modo-desc">
+      @switch (modoEncapsulacion()) {
+        @case ('Emulated') {
+          <p><strong>Emulated (default):</strong> Angular añade atributos únicos como <code>_ngcontent-xyz</code>. Tu CSS solo afecta a este componente. Es el modo más seguro.</p>
+        }
+        @case ('ShadowDom') {
+          <p><strong>ShadowDom:</strong> Usa el Shadow DOM nativo del navegador. Aislamiento real — nada entra ni sale. Ideal para web components.</p>
+        }
+        @case ('None') {
+          <p><strong>None:</strong> Sin encapsulación. El CSS se vuelve global y puede afectar toda la app. Úsalo con mucho cuidado, solo para temas globales.</p>
+        }
+      }
+    </div>
+  </div>
+
+  <!-- ── CONCEPTO: LOS DOS IMPORTS ─────────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">2.4 — Los DOS imports (el tropiezo clásico)</h2>
+    <p class="card-desc">Para usar un componente hijo necesitas DOS pasos, no uno.</p>
+    <div class="dos-imports">
+      <div class="import-paso">
+        <span class="paso-num">1</span>
+        <div>
+          <strong>Import de TypeScript</strong> (arriba del archivo):
+          <code class="bloque">import &#123; Avatar &#125; from './avatar/avatar';</code>
+          Trae la <em>clase</em> al archivo TypeScript.
+        </div>
+      </div>
+      <div class="import-paso">
+        <span class="paso-num">2</span>
+        <div>
+          <strong>Array <code>imports</code> del decorador</strong>:
+          <code class="bloque">&#64;Component(&#123; imports: [Avatar] &#125;)</code>
+          Le dice a Angular que el <em>template</em> puede usar <code>&lt;app-avatar&gt;</code>.
+          Sin esto verás: <em>"app-avatar is not a known element"</em>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

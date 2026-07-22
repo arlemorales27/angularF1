@@ -1,0 +1,27 @@
+/* Estilos globales mínimos — la mayor parte de los estilos
+   está encapsulada en cada componente gracias a ViewEncapsulation.Emulated */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f6fb;
+  color: #1a1a2e;
+}
+
+/* Scroll suave global */
+html { scroll-behavior: smooth; }
+
+/* Hace que code sea legible en cualquier contexto */
+code {
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 0.88em;
+  background: #f0f4ff;
+  color: #6c3fc5;
+  padding: 1px 6px;
+  border-radius: 4px;
+}

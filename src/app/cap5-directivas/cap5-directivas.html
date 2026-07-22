@@ -1,0 +1,92 @@
+<!-- Capítulo 5 — Directivas integradas y personalizadas -->
+<section class="pagina">
+
+  <header class="cap-header" style="--color: #e05c00">
+    <span class="cap-num">Cap. 5</span>
+    <h1>Directivas integradas y personalizadas</h1>
+    <p>NgClass, NgStyle y tus propias directivas de atributo: superpoderes para tu HTML.</p>
+  </header>
+
+  <!-- ── DEMO NgClass ────────────────────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">5.1 — NgClass: varias clases con un objeto</h2>
+    <p class="card-desc">Cuando son 3 o más clases condicionales, NgClass es más limpio que múltiples <code>[class.x]</code>.</p>
+
+    <!-- NgClass acepta un objeto: clave=clase, valor=booleano -->
+    <div
+      class="alerta"
+      [ngClass]="{
+        'alerta-error': tipoAlerta() === 'error',
+        'alerta-exito': tipoAlerta() === 'exito',
+        'parpadeo':     urgente()
+      }"
+    >
+      {{ mensajeAlerta() }}
+    </div>
+
+    <div class="controles-fila">
+      <button (click)="cambiarTipo()">Cambiar tipo ({{ tipoAlerta() }})</button>
+      <button (click)="urgente.update(v => !v)">
+        Urgente: {{ urgente() ? 'Sí' : 'No' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ── DEMO NgStyle ───────────────────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">5.1 — NgStyle: varios estilos calculados</h2>
+    <p class="card-desc">Para múltiples estilos que dependen de datos en tiempo de ejecución.</p>
+
+    <!-- NgStyle acepta un objeto: clave=propiedad CSS, valor=valor calculado -->
+    <div
+      class="demo-estilo"
+      [ngStyle]="{
+        'background-color': colorFondo(),
+        'font-size.px': tamano(),
+        'opacity': activo() ? 1 : 0.3
+      }"
+    >
+      Vista previa del tema
+    </div>
+
+    <div class="controles-fila">
+      <label>Color: <input type="color" [value]="colorFondo()" (input)="colorFondo.set($any($event.target).value)" /></label>
+      <label>Tamaño: <input type="range" min="12" max="32" [value]="tamano()" (input)="tamano.set(+$any($event.target).value)" /></label>
+      <button (click)="activo.update(v => !v)">Activo: {{ activo() ? 'Sí' : 'No' }}</button>
+    </div>
+  </div>
+
+  <!-- ── PROYECTO 5: MURO DE NOTAS ─────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">Proyecto 5 — «estudio-de-notas»</h2>
+    <p class="card-desc">
+      Pasa el mouse para iluminar (directiva <code>appResaltar</code>) ·
+      doble clic para agrandar (directiva <code>appAgrandar</code>) ·
+      NgClass decide el color según la categoría.
+    </p>
+
+    <p class="ayuda">Pasa el mouse para iluminar · doble clic para agrandar</p>
+
+    <div class="muro">
+      <!-- @for itera las notas; track por id para rendimiento -->
+      @for (n of notas(); track n.id) {
+        <article
+          class="nota"
+          [ngClass]="{
+            'nota-idea':     n.categoria === 'idea',
+            'nota-urgente':  n.categoria === 'urgente',
+            'nota-personal': n.categoria === 'personal'
+          }"
+          [ngStyle]="{ 'transform': 'rotate(' + n.rotacion + 'deg)' }"
+          appResaltar
+          appAgrandar
+        >
+          <span class="pin">📌</span>
+          <p>{{ n.texto }}</p>
+          <small>{{ n.categoria }}</small>
+        </article>
+      }
+    </div>
+  </div>
+
+</section>

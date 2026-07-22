@@ -1,0 +1,139 @@
+/* ── Estilos de Cap1 — solo afectan a este componente (Emulated) ── */
+
+/* Estilos compartidos reutilizables en los caps siguientes */
+.pagina { padding: 32px 24px; max-width: 860px; margin: 0 auto; }
+
+/* Encabezado de capítulo */
+.cap-header {
+  border-left: 5px solid var(--color, #dd0031);
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+}
+.cap-num {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color, #dd0031);
+  font-weight: 700;
+}
+.cap-header h1 { margin: 4px 0 6px; font-size: 1.6rem; color: #1a1a2e; }
+.cap-header p { color: #5a5a6e; font-size: 0.9rem; }
+
+/* Tarjeta genérica */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
+}
+.card-titulo { font-size: 1.1rem; color: #1a1a2e; margin-bottom: 6px; }
+.card-desc { color: #5a5a6e; font-size: 0.85rem; margin-bottom: 20px; }
+
+/* Vista previa "hero" del Proyecto 1 */
+.hero {
+  min-height: 140px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 10px;
+  color: #fff;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.hero h2 { font-size: 2rem; margin: 0; }
+.badge {
+  justify-self: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #dd0031;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.sub { color: #b0b8c9; font-size: 0.9rem; }
+.sub-small { color: #7a8299; font-size: 0.78rem; }
+
+/* Controles de edición */
+.controles { display: grid; gap: 12px; }
+.controles label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5a5a6e;
+}
+.controles input {
+  padding: 8px 12px;
+  border: 1px solid #d8d8e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.controles input:focus { border-color: #dd0031; }
+
+/* Concepto clave */
+.concepto {
+  margin-top: 16px;
+  background: #eef6ff;
+  border-left: 4px solid #3178c6;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  color: #1a3a5c;
+  line-height: 1.5;
+}
+
+/* Lista de comandos */
+.comandos-lista { display: grid; gap: 12px; }
+.comando-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px;
+  background: #f4f6fb;
+  border-radius: 8px;
+}
+.cmd-icono { font-size: 1.5rem; flex-shrink: 0; }
+.cmd-text {
+  display: block;
+  background: #1a1a2e;
+  color: #e0e8ff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+.cmd-desc { font-size: 0.8rem; color: #5a5a6e; }
+
+/* Tabla de archivos */
+.tabla-archivos { border: 1px solid #e0e4f0; border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+.tabla-fila {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e0e4f0;
+  font-size: 0.83rem;
+  align-items: center;
+}
+.tabla-fila:last-child { border-bottom: none; }
+.tabla-cabecera { background: #f4f6fb; font-weight: 700; color: #1a1a2e; }
+
+/* Nota pedagógica */
+.nota-zoneless {
+  background: #fff8e6;
+  border-left: 4px solid #f59e0b;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: #7a4a00;
+}

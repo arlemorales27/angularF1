@@ -1,0 +1,41 @@
+.pagina { padding: 32px 24px; max-width: 860px; margin: 0 auto; }
+.cap-header { border-left: 5px solid var(--color, #e05c00); padding: 16px 20px; margin-bottom: 32px; background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgb(0 0 0 / 0.06); }
+.cap-num { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--color, #e05c00); font-weight: 700; }
+.cap-header h1 { margin: 4px 0 6px; font-size: 1.6rem; color: #1a1a2e; }
+.cap-header p { color: #5a5a6e; font-size: 0.9rem; }
+.card { background: #fff; border-radius: 12px; padding: 28px 24px; margin-bottom: 24px; box-shadow: 0 2px 12px rgb(0 0 0 / 0.06); }
+.card-titulo { font-size: 1.1rem; color: #1a1a2e; margin-bottom: 6px; }
+.card-desc { color: #5a5a6e; font-size: 0.85rem; margin-bottom: 20px; }
+
+/* Demo NgClass */
+.alerta { padding: 14px 18px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; transition: all 0.3s; }
+.alerta-error   { background: #fde7ec; color: #8e0020; }
+.alerta-exito   { background: #e6f4ea; color: #1b5e20; }
+.parpadeo { animation: parpadeo 0.5s infinite alternate; }
+@keyframes parpadeo { from { opacity: 1; } to { opacity: 0.5; } }
+
+/* Demo NgStyle */
+.demo-estilo { padding: 20px; border-radius: 8px; color: #fff; text-align: center; margin-bottom: 14px; font-weight: 700; transition: all 0.3s; }
+
+/* Controles */
+.controles-fila { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.controles-fila button { padding: 7px 14px; border: 1px solid #d8d8e0; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.82rem; }
+.controles-fila label { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
+
+/* Muro de notas */
+.ayuda { color: #8a7d63; font-size: 0.8rem; margin-bottom: 16px; }
+.muro { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+.nota {
+  position: relative; min-height: 140px;
+  padding: 24px 16px 14px;
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+}
+.pin { position: absolute; top: -10px; left: 12px; }
+.nota p { margin: 0 0 8px; font-weight: 600; color: #3c3526; }
+.nota small { text-transform: uppercase; letter-spacing: 1px; font-size: 0.6rem; color: rgb(0 0 0 / 0.4); }
+/* Las clases que NgClass enciende/apaga */
+.nota-idea     { background: #c9e4ff; }
+.nota-urgente  { background: #ffc9c9; }
+.nota-personal { background: #d6f5c9; }

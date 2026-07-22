@@ -1,0 +1,10 @@
+<!-- Plantilla de TarjetaPerfil — archivo externo (templateUrl) -->
+<article class="tarjeta">
+  <!-- Usamos el componente hijo Avatar pasándole los datos con property binding -->
+  <!-- [emoji] y [color] enlazan las signals de esta tarjeta al input() del Avatar -->
+  <app-avatar [emoji]="emoji()" [color]="color()" />
+
+  <!-- Interpolación {{ }} para mostrar nombre y rol -->
+  <h3>{{ nombre() }}</h3>
+  <p class="rol">{{ rol() }}</p>
+</article>

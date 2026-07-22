@@ -1,0 +1,111 @@
+<!-- Capítulo 3 — Templates y Data Binding -->
+<section class="pagina">
+
+  <header class="cap-header" style="--color: #6c3fc5">
+    <span class="cap-num">Cap. 3</span>
+    <h1>Templates y Data Binding</h1>
+    <p>El puente entre tus datos y la pantalla: los 4 tipos de binding y las referencias #ref.</p>
+  </header>
+
+  <!-- Tabla resumen de los 4 tipos de binding -->
+  <div class="card">
+    <h2 class="card-titulo">Mapa mental del binding</h2>
+    <p class="card-desc">¿En qué dirección viaja la información?</p>
+    <div class="tabla-binding">
+      <div class="tb-fila tb-cabecera">
+        <span>Sintaxis</span><span>Nombre</span><span>Dirección</span>
+      </div>
+      <!-- Usamos comillas para mostrar la sintaxis sin que Angular la interprete -->
+      <div class="tb-fila"><code>"{{"  valor  "}}"</code><span>Interpolación</span><span class="dir">Clase → Vista</span></div>
+      <div class="tb-fila"><code>[prop]="valor"</code><span>Property binding</span><span class="dir">Clase → Vista</span></div>
+      <div class="tb-fila"><code>(evento)="fn()"</code><span>Event binding</span><span class="dir">Vista → Clase</span></div>
+      <div class="tb-fila"><code>[(ngModel)]="v"</code><span>Two-way binding</span><span class="dir">Clase ⇌ Vista</span></div>
+      <div class="tb-fila"><code>#ref</code><span>Referencia de template</span><span class="dir">Solo en HTML</span></div>
+    </div>
+  </div>
+
+  <!-- ── PROYECTO 3: PERFIL EN VIVO ───────────────────── -->
+  <div class="card">
+    <h2 class="card-titulo">Proyecto 3 — «perfil-en-vivo»</h2>
+    <p class="card-desc">Todos los bindings en acción: edita y ve los cambios al instante.</p>
+
+    <div class="laboratorio">
+
+      <!-- PANEL DE EDICIÓN ─────────────────────────────── -->
+      <section class="panel">
+        <h3>Editor</h3>
+
+        <!-- TWO-WAY binding con [(ngModel)]: el campo y la signal se sincronizan -->
+        <label>Nombre completo
+          <input [(ngModel)]="nombre" placeholder="Tu nombre" />
+        </label>
+
+        <!-- TWO-WAY binding con [(ngModel)] para la profesión -->
+        <label>Profesión
+          <input [(ngModel)]="profesion" placeholder="Tu rol" />
+        </label>
+
+        <!-- PROPERTY + EVENT binding: el input color necesita los dos -->
+        <label>Color de marca
+          <input
+            type="color"
+            [value]="color()"
+            (input)="cambiarColor($event)"
+          />
+        </label>
+
+        <!-- EVENT binding puro: (click) llama al método -->
+        <button class="toggle" (click)="alternarDisponibilidad()">
+          Cambiar disponibilidad
+        </button>
+
+        <!-- REFERENCIA DE TEMPLATE #msj — permite leer el input sin crear una signal -->
+        <!-- El valor se pasa al método directamente desde el template -->
+        <label>Mensaje rápido
+          <div class="msj-row">
+            <input #msj placeholder="Escríbele algo..." />
+            <!-- [disabled] = property binding: desactiva el botón si el campo está vacío -->
+            <!-- (click) = event binding: llama al método Y vacía el campo -->
+            <button
+              class="enviar"
+              [disabled]="msj.value.length === 0"
+              (click)="aplaudir(); msj.value = ''"
+            >
+              Aplaudir ({{ msj.value.length }} chars)
+            </button>
+          </div>
+        </label>
+      </section>
+
+      <!-- VISTA PREVIA ──────────────────────────────────── -->
+      <section class="previa">
+        <!-- [style.borderTopColor] = property binding de estilo -->
+        <article class="tarjeta" [style.borderTopColor]="color()">
+
+          <!-- [style.background] = otro property binding de estilo -->
+          <div class="iniciales" [style.background]="color()">
+            <!-- computed() actualiza esto solo cuando "nombre" cambia -->
+            {{ iniciales() }}
+          </div>
+
+          <!-- Interpolación {{ }} -->
+          <h3>{{ nombre() }}</h3>
+          <p class="rol">{{ profesion() }}</p>
+
+          <!-- [class.libre] = class binding: añade/quita la clase según el valor -->
+          <span
+            class="estado"
+            [class.libre]="disponible()"
+            [class.ocupado]="!disponible()"
+          >
+            {{ disponible() ? '🟢 Disponible' : '🔴 Ocupado/a' }}
+          </span>
+
+          <p class="aplausos">Aplausos: {{ aplausos() }}</p>
+          <button class="btn-reiniciar" (click)="reiniciar()">Reiniciar</button>
+        </article>
+      </section>
+    </div>
+  </div>
+
+</section>

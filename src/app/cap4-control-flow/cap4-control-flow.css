@@ -1,0 +1,35 @@
+.pagina { padding: 32px 24px; max-width: 680px; margin: 0 auto; }
+.cap-header { border-left: 5px solid var(--color, #008080); padding: 16px 20px; margin-bottom: 32px; background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgb(0 0 0 / 0.06); }
+.cap-num { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--color, #008080); font-weight: 700; }
+.cap-header h1 { margin: 4px 0 6px; font-size: 1.6rem; color: #1a1a2e; }
+.cap-header p { color: #5a5a6e; font-size: 0.9rem; }
+.card { background: #fff; border-radius: 12px; padding: 28px 24px; margin-bottom: 24px; box-shadow: 0 2px 12px rgb(0 0 0 / 0.06); }
+.card-titulo { font-size: 1.1rem; color: #1a1a2e; margin-bottom: 6px; }
+.card-desc { color: #5a5a6e; font-size: 0.85rem; margin-bottom: 20px; }
+
+.tablero { max-width: 560px; font-family: system-ui, sans-serif; }
+h1 { color: #004d43; }
+.alta { display: flex; gap: 8px; }
+.alta input { flex: 1; padding: 10px 12px; border: 1px solid #d8d8e0; border-radius: 8px; font-size: 0.95rem; outline: none; }
+.alta button { padding: 10px 16px; border: none; border-radius: 8px; background: #00796b; color: #fff; cursor: pointer; font-weight: 600; }
+.filtros { display: flex; gap: 8px; margin: 14px 0; }
+.filtros button { padding: 6px 12px; border: 1px solid #d8d8e0; border-radius: 999px; background: #fff; cursor: pointer; font-size: 0.8rem; }
+.filtros button.activo { background: #00796b; color: #fff; border-color: #00796b; }
+.animo { color: #004d43; font-weight: 600; }
+.lista { list-style: none; padding: 0; display: grid; gap: 8px; }
+.lista li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #fff; border: 1px solid #e2e2ea; border-radius: 10px; }
+.lista li.hecha .titulo { text-decoration: line-through; color: #9a9aac; }
+.titulo { flex: 1; font-size: 0.9rem; }
+.pri { font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+.alta { background: #fde7ec; color: #8e0020; }
+.media { background: #fff6e0; color: #7a5200; }
+.baja { background: #e6f4ea; color: #1b5e20; }
+.borrar { border: none; background: none; color: #c2185b; cursor: pointer; font-size: 1rem; }
+.vacio { text-align: center; color: #9a9aac; }
+.ver-stats { margin-top: 18px; width: 100%; padding: 12px; border: 2px dashed #00796b; background: #fff; color: #00796b; border-radius: 12px; font-weight: 700; cursor: pointer; }
+
+/* Tabla de disparadores */
+.tabla-defer { border: 1px solid #e0e4f0; border-radius: 8px; overflow-x: auto; }
+.td-fila { display: grid; grid-template-columns: 160px 1fr 180px; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #e0e4f0; font-size: 0.8rem; align-items: center; }
+.td-fila:last-child { border-bottom: none; }
+.td-cab { background: #f4f6fb; font-weight: 700; }

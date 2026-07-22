@@ -1,0 +1,17 @@
+/* Estilos encapsulados de TarjetaPerfil.
+   El selector "h3" aquí NO afecta a ningún h3 de la app gracias
+   a ViewEncapsulation.Emulated (el default de Angular). */
+.tarjeta {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 25px rgb(26 26 46 / 0.08);
+  transition: transform 0.2s ease;
+  text-align: center;
+}
+.tarjeta:hover { transform: translateY(-6px); }
+h3 { margin: 8px 0 0; color: #1a1a2e; }
+.rol { margin: 0; color: #5a5a6e; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }

@@ -1,0 +1,70 @@
+<!-- ============================================================
+     PLANTILLA RAÍZ — app.html
+     Estructura: barra superior + menú lateral + área de contenido.
+     RouterOutlet es el "hueco" donde Angular monta el componente
+     de la ruta activa (cap1, cap2, etc.).
+     ============================================================ -->
+
+<div class="layout">
+
+  <!-- ── BARRA SUPERIOR ────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <!-- Botón hamburguesa visible solo en pantallas pequeñas -->
+      <button class="hamburger" (click)="toggleMenu()" [attr.aria-expanded]="menuAbierto()">
+        {{ menuAbierto() ? '✕' : '☰' }}
+      </button>
+
+      <!-- Nombre y logo de la app -->
+      <span class="brand">
+        <span class="brand-a">A</span> Angular 22 · Fundamentos
+      </span>
+
+      <!-- Chips de contexto del libro -->
+      <div class="topbar-chips">
+        <span class="chip">Fase 1</span>
+        <span class="chip chip-verde">Semanas 1–3</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── CUERPO: MENÚ + CONTENIDO ──────────────────────────── -->
+  <div class="body">
+
+    <!-- MENÚ LATERAL ----------------------------------------- -->
+    <nav class="sidebar" [class.abierto]="menuAbierto()">
+      <p class="sidebar-titulo">Capítulos</p>
+
+      <!-- @for: itera la lista de capítulos con track para rendimiento -->
+      @for (cap of capitulos(); track cap.ruta) {
+        <a
+          [routerLink]="cap.ruta"
+          routerLinkActive="activo"
+          class="nav-item"
+          (click)="cerrarMenu()"
+        >
+          <!-- Icono representativo del capítulo -->
+          <span class="nav-icono" [style.background]="cap.color">{{ cap.icono }}</span>
+          <span class="nav-texto">
+            <strong>{{ cap.titulo }}</strong>
+            <!-- Interpolación: muestra la descripción del capítulo -->
+            <small>{{ cap.descripcion }}</small>
+          </span>
+        </a>
+      }
+
+      <div class="sidebar-footer">
+        <small>100% standalone &amp; zoneless</small>
+      </div>
+    </nav>
+
+    <!-- ÁREA DE CONTENIDO ------------------------------------ -->
+    <!-- router-outlet: Angular reemplaza esto por el componente
+         de la ruta activa sin recargar la página completa -->
+    <main class="contenido">
+      <router-outlet />
+    </main>
+
+  </div><!-- /body -->
+
+</div><!-- /layout -->

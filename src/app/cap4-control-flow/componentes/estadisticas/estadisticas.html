@@ -1,0 +1,11 @@
+<!-- Este componente llega al navegador SOLO cuando el usuario
+     hace clic en el botón "Ver estadísticas" (@defer on interaction) -->
+<section class="stats">
+  <h3>Tu progreso</h3>
+  <div class="barra">
+    <!-- [style.width.%] = property binding de estilo con unidad -->
+    <div class="relleno" [style.width.%]="porcentaje()"></div>
+  </div>
+  <!-- Interpolación para mostrar los números -->
+  <p>{{ hechas() }} de {{ total() }} misiones ({{ porcentaje() }}%)</p>
+</section>
