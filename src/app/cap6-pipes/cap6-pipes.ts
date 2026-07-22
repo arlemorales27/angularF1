@@ -9,12 +9,10 @@ import {
   DatePipe, CurrencyPipe, UpperCasePipe,
   TitleCasePipe, DecimalPipe, PercentPipe,
 } from '@angular/common';
-// Pipes personalizados del Proyecto 6
-import { ResumenPipe }   from './pipes/resumen-pipe';
-import { DescuentoPipe } from './pipes/descuento-pipe';
+import { TarjetaProducto } from './componentes/tarjeta-producto/tarjeta-producto';
 
 // Interfaz del producto de la vitrina
-interface Producto {
+export interface Producto {
   id: number;
   nombre: string;
   descripcion: string;
@@ -30,7 +28,7 @@ interface Producto {
   imports: [
     DatePipe, CurrencyPipe, UpperCasePipe,
     TitleCasePipe, DecimalPipe, PercentPipe,
-    ResumenPipe, DescuentoPipe,
+    TarjetaProducto,
   ],
   templateUrl: './cap6-pipes.html',
   styleUrl: './cap6-pipes.css',

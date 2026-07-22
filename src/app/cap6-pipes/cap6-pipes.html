@@ -63,7 +63,7 @@
   </div>
 
   <!-- ── PROYECTO 6: VITRINA VIVA ──────────────────── -->
-  <div class="card">
+  <div class="card" id="tarjetas-producto">
     <h2 class="card-titulo">Proyecto 6 — «vitrina-viva»</h2>
     <p class="card-desc">
       Catálogo con pipes personalizados: <code>resumen</code> recorta descripciones,
@@ -73,31 +73,8 @@
     <div class="vitrina">
       <!-- @for itera los productos -->
       @for (p of productos(); track p.id) {
-        <article class="producto">
-
-          <!-- titlecase convierte el nombre a "Estilo Título" -->
-          <h3>{{ p.nombre | titlecase }}</h3>
-
-          <!-- Pipe personalizado resumen con parámetro 80 chars -->
-          <p class="desc">{{ p.descripcion | resumen : 80 }}</p>
-
-          <!-- Encadenamiento de pipes:
-               1. descuento calcula el precio con la rebaja
-               2. currency formatea el número como moneda COP -->
-          <div class="precios">
-            @if (p.rebaja > 0) {
-              <!-- Precio original tachado -->
-              <span class="precio-original">{{ p.precio | currency : 'COP' : 'symbol' : '1.0-0' }}</span>
-              <!-- Rebaja en porcentaje -->
-              <span class="rebaja">-{{ p.rebaja }}%</span>
-            }
-            <!-- Precio final = descuento + currency encadenados -->
-            <span class="precio-final">{{ p.precio | descuento : p.rebaja | currency : 'COP' : 'symbol' : '1.0-0' }}</span>
-          </div>
-
-          <!-- DatePipe para la fecha de llegada -->
-          <p class="llegada">Llega: {{ p.llegada | date : 'dd MMM yyyy' }}</p>
-        </article>
+        <!-- Componente hijo: combina date, currency y pipes personalizados -->
+        <app-tarjeta-producto [producto]="p" />
       }
     </div>
   </div>

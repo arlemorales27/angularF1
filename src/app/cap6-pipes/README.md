@@ -43,6 +43,8 @@ Receta: clase + `@Pipe({ name: 'miPipe' })` + método `transform()`.
 ```
 cap6-pipes/
 ├── cap6-pipes.ts / .html / .css
+├── componentes/
+│   └── tarjeta-producto/ ← componente hijo con date, currency y pipes propios
 ├── pipes/
 │   ├── resumen-pipe.ts    ← @Pipe pure (cachea el resultado)
 │   └── descuento-pipe.ts  ← calcula y devuelve número (el formato lo da currency)

@@ -109,6 +109,8 @@ body { background: #f4f6fb; color: #1a1a2e; }
   color: var(--text-muted);
   font-weight: 600;
 }
+.sidebar-subtitulo { margin-top: 16px; }
+.nav-componente { padding-left: 28px; }
 
 /* ── Ítem de navegación ── */
 .nav-item {

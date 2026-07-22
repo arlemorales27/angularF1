@@ -1,0 +1,25 @@
+<article class="producto">
+  <!-- titlecase presenta el nombre con formato de título -->
+  <h3>{{ producto().nombre | titlecase }}</h3>
+
+  <!-- Pipe personalizado: limita la descripción a 80 caracteres -->
+  <p class="desc">{{ producto().descripcion | resumen : 80 }}</p>
+
+  <div class="precios">
+    @if (producto().rebaja > 0) {
+      <!-- currency presenta el valor original en pesos colombianos -->
+      <span class="precio-original">
+        {{ producto().precio | currency : 'COP' : 'symbol' : '1.0-0' }}
+      </span>
+      <span class="rebaja">-{{ producto().rebaja }}%</span>
+    }
+
+    <!-- Pipe personalizado descuento encadenado con currency -->
+    <span class="precio-final">
+      {{ producto().precio | descuento : producto().rebaja | currency : 'COP' : 'symbol' : '1.0-0' }}
+    </span>
+  </div>
+
+  <!-- date transforma la fecha de llegada -->
+  <p class="llegada">Llega: {{ producto().llegada | date : 'dd MMM yyyy' }}</p>
+</article>

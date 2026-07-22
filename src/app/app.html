@@ -53,6 +53,20 @@
         </a>
       }
 
+      <p class="sidebar-titulo sidebar-subtitulo">Componentes</p>
+      <a
+        [routerLink]="['/cap6']"
+        fragment="tarjetas-producto"
+        class="nav-item nav-componente"
+        (click)="cerrarMenu()"
+      >
+        <span class="nav-icono" style="background: #b5007f">🛍️</span>
+        <span class="nav-texto">
+          <strong>Tarjetas de productos</strong>
+          <small>date, currency y pipes propios</small>
+        </span>
+      </a>
+
       <div class="sidebar-footer">
         <small>100% standalone &amp; zoneless</small>
       </div>
