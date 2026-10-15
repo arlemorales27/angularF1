@@ -1,0 +1,105 @@
+<div class="mobile-app-shell">
+  <!-- PWA Install Banner when available -->
+  @if (canInstallPwa()) {
+    <div class="pwa-install-banner animate-glow">
+      <div class="pwa-banner-content">
+        <span class="pwa-icon">📱</span>
+        <div class="pwa-texts">
+          <span class="pwa-title">Instalar Game Dev en tu Celular</span>
+          <span class="pwa-sub">Pantalla completa y 100% offline</span>
+        </div>
+      </div>
+      <div class="pwa-actions">
+        <button type="button" class="btn-pwa-install" (click)="installPwa()">Instalar</button>
+        <button type="button" class="btn-pwa-dismiss" (click)="canInstallPwa.set(false)" aria-label="Cerrar banner">✕</button>
+      </div>
+    </div>
+  }
+
+  <!-- Header Section (Compact & Clean) -->
+  <app-header 
+    (openModal)="openModal($event)"
+    (openDrawer)="openDrawer()"></app-header>
+
+  <!-- Gamification XP HUD (Compact Strip) -->
+  <app-xp-hud></app-xp-hud>
+
+  <!-- Timeline Stepper Tabs -->
+  <app-timeline-stepper></app-timeline-stepper>
+
+  <!-- Active Level Main Card -->
+  <main class="main-content">
+    <app-level-view></app-level-view>
+  </main>
+
+  <!-- Sticky Mobile Bottom Bar (Thumb Zone) -->
+  <nav class="sticky-bottom-bar" aria-label="Navegación inferior">
+    <button 
+      type="button" 
+      class="bottom-nav-btn prev"
+      [disabled]="workshop.currentLevelIndex() === 0"
+      (click)="workshop.prevLevel()"
+      aria-label="Ir al nivel anterior">
+      <span class="nav-arrow">‹</span>
+      <span class="nav-text">Anterior</span>
+    </button>
+
+    <!-- Center Level Dots -->
+    <div class="level-indicator-center">
+      <span class="indicator-text">
+        {{ workshop.currentLevelIndex() + 1 }} de 5 · {{ workshop.currentLevel().name }}
+      </span>
+      <div class="dots-row">
+        @for (lvl of workshop.levels(); track lvl.id) {
+          <span 
+            class="dot-pill" 
+            [class.active]="workshop.currentLevelIndex() === $index"
+            [class.completed]="lvl.completed"
+            (click)="workshop.selectLevel($index)"></span>
+        }
+      </div>
+    </div>
+
+    <button 
+      type="button" 
+      class="bottom-nav-btn next"
+      [disabled]="workshop.currentLevelIndex() === workshop.levels().length - 1"
+      (click)="workshop.nextLevel()"
+      aria-label="Ir al siguiente nivel">
+      <span class="nav-text">Siguiente</span>
+      <span class="nav-arrow">›</span>
+    </button>
+  </nav>
+
+  <!-- Resources Drawer (Slide-out) -->
+  @if (isDrawerOpen()) {
+    <app-resources-drawer 
+      (close)="closeDrawer()"
+      (openOption)="openModal($event)"></app-resources-drawer>
+  }
+
+  <!-- Modals -->
+  @if (activeModal() === 'studio') {
+    <app-studio-modal (close)="closeModal()"></app-studio-modal>
+  }
+
+  @if (activeModal() === 'kit') {
+    <app-kit-modal (close)="closeModal()"></app-kit-modal>
+  }
+
+  @if (activeModal() === 'cycle') {
+    <app-cycle-modal (close)="closeModal()"></app-cycle-modal>
+  }
+
+  @if (activeModal() === 'poster') {
+    <app-poster-modal (close)="closeModal()"></app-poster-modal>
+  }
+
+  @if (activeModal() === 'rctf') {
+    <app-rctf-modal (close)="closeModal()"></app-rctf-modal>
+  }
+
+  @if (activeModal() === 'victory') {
+    <app-victory-modal (close)="closeModal()"></app-victory-modal>
+  }
+</div>
